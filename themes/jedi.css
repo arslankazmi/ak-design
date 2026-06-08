@@ -1,0 +1,41 @@
+/* ============================================================
+   Theme: jedi  —  the Jedi Council aesthetic (gold + deep indigo,
+   Cinzel display). Dark-only by design. Fills the token contract
+   AND keeps jedi-council's bespoke semantic vars (--gold, --panel,
+   …) so its existing docs page resolves unchanged.
+   Cinzel is loaded by the consuming page (page-level <link>).
+   ============================================================ */
+:root {
+  /* --- contract tokens (mapped from the jedi palette) --- */
+  --bg: #0b0c18;
+  --bg-2: #10122b;
+  --surface: rgba(22, 26, 60, 0.82);
+  --surface-2: #161836;
+  --border: rgba(240, 199, 94, 0.18);
+  --border-strong: rgba(240, 199, 94, 0.45);
+  --text: #ccd6f6;
+  --text-dim: #8899bb;
+  --text-faint: #5a6a8a;
+  --accent: #f0c75e;
+  --accent-2: #c9a441;
+  --accent-3: #fde9a8;
+  --glow: 240, 199, 94;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+  --maxw: 1080px;
+  --font-head: "Cinzel", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* --- jedi-council's own semantic vars (kept so its page is unchanged) --- */
+  --bg2: #10122b;
+  --bg3: #161836;
+  --panel: rgba(22, 26, 60, 0.82);
+  --border-hi: rgba(240, 199, 94, 0.45);
+  --gold: #f0c75e;
+  --gold-dim: #c9a441;
+  --gold-pale: #fde9a8;
+  --green: #4caf7d;
+  --red: #d05050;
+  --radius-lg: 12px;
+}
