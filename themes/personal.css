@@ -1,0 +1,44 @@
+/* ============================================================
+   Theme: personal  —  for the new personal website.
+   PLACEHOLDER. claude-design will replace these values. It must
+   implement the SAME token names as catalog.css (see contract.md)
+   so components stay swappable. Values below are a neutral
+   starting point copied from catalog; change freely.
+   ============================================================ */
+:root {
+  --bg: #0a0b10;
+  --bg-2: #0f1118;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #eef0f6;
+  --text-dim: #a6abbd;
+  --text-faint: #6c7186;
+  --accent: #7c8cff;     /* TODO(claude-design): personal accent */
+  --accent-2: #38e1c4;   /* TODO(claude-design): personal accent-2 */
+  --accent-3: #ff8bd0;   /* TODO(claude-design): personal accent-3 */
+  --glow: 124, 140, 255;
+  --radius: 16px;
+  --radius-sm: 9px;
+  --shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+  --maxw: 1180px;
+  --font-head: "Sora", system-ui, sans-serif;     /* TODO(claude-design): personal heading font */
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;  /* TODO(claude-design): personal body font */
+}
+html[data-theme="light"] {
+  --bg: #f6f7fb;
+  --bg-2: #eef0f7;
+  --surface: rgba(20, 24, 45, 0.025);
+  --surface-2: rgba(20, 24, 45, 0.05);
+  --border: rgba(20, 24, 45, 0.1);
+  --border-strong: rgba(20, 24, 45, 0.18);
+  --text: #15182a;
+  --text-dim: #4a5068;
+  --text-faint: #858aa0;
+  --accent: #4d5df0;
+  --accent-2: #0fae93;
+  --accent-3: #d6469f;
+  --glow: 77, 93, 240;
+  --shadow: 0 18px 40px -22px rgba(40, 50, 90, 0.4);
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ak-design — Arslan Kazmi design system</title>
+  <meta name="description" content="The Arslan Kazmi design system: token contract + swappable themes (catalog, personal), consumed by the portfolio, docs pages, and the ak:docs-page skill." />
+  <meta name="color-scheme" content="dark light" />
+  <!-- The system, dogfooded: this page is styled by its own built bundle. -->
+  <link id="theme-css" rel="stylesheet" href="./dist/catalog.css" />
+  <style>
+    /* page-local layout only — all color/type/components come from the bundle */
+    body { max-width: var(--maxw); margin: 0 auto; padding: 2.5rem clamp(1.2rem, 4vw, 2.5rem) 5rem; }
+    .top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; justify-content: space-between; }
+    .controls { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 1.2rem; }
+    .swatches { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: 1.2rem; }
+    .sw { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; font-size: 0.72rem; }
+    .sw .chip { height: 46px; }
+    .sw .name { padding: 0.3rem 0.5rem; color: var(--text-faint); font-family: ui-monospace, monospace; }
+    section { margin-top: 2.4rem; }
+    .row { display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <span class="ds-badge">design system</span>
+      <h1>ak-design</h1>
+      <p>One token contract, swappable themes. Consumed by the portfolio, docs pages, and the <code>ak:docs-page</code> skill.</p>
+    </div>
+    <div class="controls">
+      <button class="ds-btn" id="theme-btn" type="button">theme: catalog</button>
+      <button class="ds-btn" id="mode-btn" type="button">mode: dark</button>
+      <a class="ds-btn ds-btn--accent" href="./contract.md">Contract ↗</a>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="ds-bar" style="display:inline-block;vertical-align:middle;margin-right:.5rem"></span>Color tokens</h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section>
+    <h2>Components</h2>
+    <div class="row">
+      <button class="ds-btn">Button</button>
+      <button class="ds-btn ds-btn--accent">Accent button</button>
+      <a class="ds-link" href="#">A link →</a>
+      <span class="ds-badge">NEW</span>
+      <span class="ds-tag">tag</span>
+      <span class="ds-tag">another</span>
+    </div>
+    <div class="grid">
+      <div class="ds-card">
+        <h3>Card title</h3>
+        <p>Cards, type, and accents all read from the active theme. Switch themes above and nothing in the markup changes.</p>
+        <div class="row"><a class="ds-link" href="#">Docs ↗</a><a class="ds-link" href="#">Code →</a></div>
+      </div>
+      <div class="ds-card">
+        <h3>Another card</h3>
+        <p>Generic primitives are namespaced <code>ds-</code> so consuming sites never clash with their own classes.</p>
+        <span class="ds-tag">design tokens</span> <span class="ds-tag">themes</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const TOKENS = ["--bg","--bg-2","--surface","--surface-2","--border","--border-strong",
+      "--text","--text-dim","--text-faint","--accent","--accent-2","--accent-3"];
+    const root = document.documentElement;
+    const link = document.getElementById("theme-css");
+    const themes = ["catalog", "personal"];
+    let ti = 0;
+
+    function renderSwatches() {
+      const cs = getComputedStyle(root);
+      document.getElementById("swatches").innerHTML = TOKENS.map((t) => {
+        const v = cs.getPropertyValue(t).trim();
+        return `<div class="sw"><div class="chip" style="background:${v}"></div><div class="name">${t}</div></div>`;
+      }).join("");
+    }
+    // swatches depend on the stylesheet being applied; re-render after it (re)loads
+    link.addEventListener("load", renderSwatches);
+
+    document.getElementById("theme-btn").addEventListener("click", (e) => {
+      ti = (ti + 1) % themes.length;
+      link.href = `./dist/${themes[ti]}.css`;
+      e.target.textContent = "theme: " + themes[ti];
+    });
+    document.getElementById("mode-btn").addEventListener("click", (e) => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      e.target.textContent = "mode: " + next;
+      renderSwatches();
+    });
+    renderSwatches();
+  </script>
+</body>
+</html>

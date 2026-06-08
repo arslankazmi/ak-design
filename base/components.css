@@ -1,0 +1,42 @@
+/* Generic primitives, namespaced `ds-` so consumers (e.g. the portfolio) never collide with
+   their own component classes. Every rule references tokens only, so it adapts to any theme. */
+
+.ds-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.ds-link:hover { text-decoration: underline; }
+
+.ds-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--font-head); font-weight: 600; font-size: 0.9rem;
+  padding: 0.6rem 1rem; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background: var(--surface-2);
+  color: var(--text); cursor: pointer; text-decoration: none;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.ds-btn:hover { border-color: var(--accent); }
+.ds-btn--accent { border: none; color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.ds-btn--accent:hover { filter: brightness(1.06); }
+
+.ds-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.ds-badge {
+  display: inline-block;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px; padding: 0.15rem 0.55rem; line-height: 1.5;
+}
+
+.ds-tag {
+  display: inline-block;
+  font-size: 0.75rem; color: var(--text-dim);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.15rem 0.6rem; background: var(--surface);
+}
+
+/* Accent rule used by group headers / dividers across sites. */
+.ds-bar { height: 3px; width: 46px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }

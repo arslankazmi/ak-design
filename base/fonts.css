@@ -1,0 +1,2 @@
+/* Web fonts for the design system. Kept first so the @import stays at the top of the bundle. */
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
