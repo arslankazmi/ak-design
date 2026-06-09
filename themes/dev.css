@@ -1,0 +1,24 @@
+/* ============================================================
+   Theme: dev — the developer-hub side (arslan.dev).
+   Dark, cerulean, monospace-forward. Bundled (by build.mjs) as
+   colors_and_type.css + tokens-dev.css + this file. Consumers set
+   <html data-theme="dark"> to get the dark palette.
+
+   This block only maps the legacy ak-design contract names onto the
+   real design-system tokens, so older consumers (the portfolio, the
+   ds-* primitives) keep resolving. Names the system already defines
+   (--accent, --accent-2/-3, --border, --border-strong, --font-body,
+   --radius-sm) are intentionally NOT aliased.
+   ============================================================ */
+:root {
+  --text:        var(--fg1);
+  --text-dim:    var(--fg2);
+  --text-faint:  var(--fg3);
+  --surface:     var(--bg-elevated);
+  --surface-2:   var(--bg-sunken);
+  --font-head:   var(--font-display);
+  --radius:      var(--radius-md);
+  --shadow:      var(--shadow-md);
+  --maxw:        var(--max-page);
+  --glow:        111, 184, 219;   /* cerulean-300 rgb, for rgba(var(--glow), …) */
+}

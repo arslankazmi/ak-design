@@ -1,0 +1,225 @@
+/* ============================================================
+   Arslan Kazmi — Developer theme tokens
+   Dark-default surfaces, syntax themes, data-viz palette, and
+   dev-component variables. Loaded after colors_and_type.css.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   DARK THEME
+   Apply with <html data-theme="dark"> (the dev hub does this by
+   default). The personal/paper side leaves it off.
+   ------------------------------------------------------------ */
+:root[data-theme="dark"] {
+  --bg:          #15131d;   /* near-black, violet bias (ink-900 family) */
+  --bg-elevated: #1e1b2a;   /* cards / panels */
+  --bg-sunken:   #100e17;   /* wells, code blocks */
+  --bg-inverse:  var(--paper);
+
+  --fg1: #ece9f5;           /* primary text */
+  --fg2: #a8a2bd;           /* secondary */
+  --fg3: #6f6986;           /* tertiary / placeholder */
+  --fg-inverse: var(--ink-900);
+  --fg-on-accent: #0a1018;
+
+  /* accents brighten a step on dark for contrast */
+  --accent:        var(--cerulean-300);
+  --accent-hover:  var(--cerulean-200);
+  --accent-press:  var(--cerulean-400);
+  --accent-soft:   #18303f;
+
+  --accent-2:        var(--lavender-300);
+  --accent-2-hover:  var(--lavender-200);
+  --accent-2-soft:   #2a2440;
+
+  --accent-3:        var(--seagreen-300);
+  --accent-3-soft:   #103a2c;
+
+  --border:        rgba(236, 233, 245, 0.12);
+  --border-strong: rgba(236, 233, 245, 0.26);
+  --border-accent: var(--cerulean-400);
+
+  --success: var(--seagreen-300);
+  --warning: var(--mustard);
+  --danger:  #e8705c;   /* functional alert red (dark theme) */
+  --info:    var(--cerulean-300);
+
+  /* shadows go deeper + lose the paper warmth */
+  --shadow-sm: 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 28px 48px -22px rgba(0, 0, 0, 0.7);
+  /* stamp shadow uses pure black on dark */
+  --shadow-stamp:    4px 4px 0 #000000;
+  --shadow-stamp-lg: 8px 8px 0 #000000;
+  --shadow-stamp-accent: 4px 4px 0 var(--cerulean-400);
+
+  --ring-focus: 0 0 0 3px rgba(180, 165, 217, 0.45), 0 0 0 5px var(--cerulean-300);
+}
+
+/* ------------------------------------------------------------
+   DEV COMPONENT TOKENS  (theme-agnostic — read --bg etc.)
+   ------------------------------------------------------------ */
+:root {
+  --code-radius: var(--radius-md);
+  --code-pad:    var(--space-4);
+  --code-fs:     0.92rem;
+  --code-lh:     1.6;     /* @kind other */
+
+  /* kbd */
+  --kbd-bg:     var(--bg-elevated);
+  --kbd-border: var(--border-strong);
+  --kbd-shadow: 0 2px 0 var(--border-strong);
+
+  /* language dots (repo cards) */
+  --lang-js:     #d9a441;   /* mustard */
+  --lang-ts:     #1f7fb4;   /* cerulean */
+  --lang-py:     #199268;   /* sea green */
+  --lang-rust:   #b86c52;   /* terracotta */
+  --lang-go:     #6fb8db;   /* light cerulean */
+  --lang-css:    #6b558f;   /* purple */
+  --lang-shell:  #b8c93c;   /* acid */
+  --lang-other:  #a7b89c;   /* sage */
+}
+
+/* ------------------------------------------------------------
+   SYNTAX HIGHLIGHTING THEMES
+   Default = brand. Switch with data-syntax="retro" | "classic"
+   on the <pre> (or any ancestor).
+   ------------------------------------------------------------ */
+:root,
+[data-syntax="brand"] {
+  --syn-bg:      var(--bg-sunken);
+  --syn-fg:      var(--fg1);
+  --syn-comment: var(--ink-400);
+  --syn-keyword: #6fb8db;   /* cerulean-300 */
+  --syn-string:  #58c89f;   /* sea-green-300 */
+  --syn-func:    #b4a5d9;   /* lavender-300 */
+  --syn-number:  #d9a441;   /* mustard */
+  --syn-type:    #a6d4ea;   /* cerulean-200 */
+  --syn-var:     var(--fg1);
+  --syn-punc:    var(--fg2);
+  --syn-tag:     #d63d7a;   /* magenta */
+}
+[data-syntax="retro"] {
+  --syn-bg:      #120f1a;
+  --syn-fg:      #f3eefd;
+  --syn-comment: #6f6986;
+  --syn-keyword: #d63d7a;   /* magenta */
+  --syn-string:  #b8c93c;   /* acid */
+  --syn-func:    #3a98c8;   /* cerulean-400 */
+  --syn-number:  #e07a4a;   /* coral */
+  --syn-type:    #c8b6e2;   /* lilac */
+  --syn-var:     #f3eefd;
+  --syn-punc:    #9a93b3;
+  --syn-tag:     #d63d7a;
+}
+[data-syntax="classic"] {
+  --syn-bg:      #1b1d27;
+  --syn-fg:      #d6d9e6;
+  --syn-comment: #5f6b86;
+  --syn-keyword: #6f9fd0;
+  --syn-string:  #9ec48a;
+  --syn-func:    #82c4d6;
+  --syn-number:  #d29070;
+  --syn-type:    #b48ead;
+  --syn-var:     #d6d9e6;
+  --syn-punc:    #8b93ad;
+  --syn-tag:     #6f9fd0;
+}
+
+/* ------------------------------------------------------------
+   DATA-VIZ PALETTE
+   Categorical (qualitative) + a couple of sequential ramps.
+   Drawn from the brand so charts feel native.
+   ------------------------------------------------------------ */
+:root {
+  --viz-1: #1f7fb4;   /* cerulean   */
+  --viz-2: #199268;   /* sea green  */
+  --viz-3: #8273b0;   /* purple-400 */
+  --viz-4: #d9a441;   /* mustard    */
+  --viz-5: #d4a09a;   /* rose dust  */
+  --viz-6: #b193cf;   /* lilac-400  */
+  --viz-7: #b86c52;   /* terracotta */
+  --viz-8: #a7b89c;   /* sage       */
+
+  /* sequential — cerulean (low → high) */
+  --viz-seq-1: #d2eaf5;
+  --viz-seq-2: #a6d4ea;
+  --viz-seq-3: #6fb8db;
+  --viz-seq-4: #3a98c8;
+  --viz-seq-5: #1f7fb4;
+  --viz-seq-6: #145378;
+
+  /* diverging — terracotta ↔ cerulean (mid = cream) */
+  --viz-div-lo:  #b86c52;
+  --viz-div-mid: #f1ebde;
+  --viz-div-hi:  #1f7fb4;
+
+  --viz-grid:  var(--border);
+  --viz-axis:  var(--fg3);
+}
+
+/* ------------------------------------------------------------
+   READY-MADE DEV ELEMENT STYLES
+   Opt-in helpers; do not override base unless class is used.
+   ------------------------------------------------------------ */
+.code-block {
+  font-family: var(--font-mono);
+  font-size: var(--code-fs);
+  line-height: var(--code-lh);
+  background: var(--syn-bg);
+  color: var(--syn-fg);
+  border: 1px solid var(--border);
+  border-radius: var(--code-radius);
+  padding: var(--code-pad);
+  overflow-x: auto;
+  tab-size: 2;
+}
+.code-block .c-key  { color: var(--syn-keyword); }
+.code-block .c-str  { color: var(--syn-string); }
+.code-block .c-fn   { color: var(--syn-func); }
+.code-block .c-num  { color: var(--syn-number); }
+.code-block .c-com  { color: var(--syn-comment); font-style: italic; }
+.code-block .c-type { color: var(--syn-type); }
+.code-block .c-punc { color: var(--syn-punc); }
+.code-block .c-tag  { color: var(--syn-tag); }
+/* nested <code> inside a code block must not inherit the inline-code chip look */
+.code-block code,
+pre.code-block code {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+:where(p, li) code, .inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.08em 0.4em;
+}
+
+kbd, .kbd {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  line-height: 1;
+  display: inline-block;
+  padding: 0.32em 0.5em 0.4em;
+  background: var(--kbd-bg);
+  color: var(--fg1);
+  border: 1px solid var(--kbd-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--kbd-shadow);
+}
+
+/* Retro 8-bit accent — pixel-hard border, no radius. Gaming dial ~4. */
+.pixel-edge {
+  border: 3px solid currentColor;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 currentColor;
+  image-rendering: pixelated;
+}
